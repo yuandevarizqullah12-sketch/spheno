@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panorama — Spheno</title><meta name="description" content="Spheno — Your world. Every direction.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css"><link rel="stylesheet" href="/css/viewer.css"></head>
+<body class="viewer">
+<main id="main">
+<div id="stage" tabindex="0" aria-label="360 degree panorama. Drag to look around, scroll or use plus and minus to zoom."></div>
+<div id="status" role="status"><span>Loading panorama…</span><i id="bar"></i></div>
+<header class="vtop"><a class="icon" id="back" href="/explore.html" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h1 id="title">Panorama</h1>
+<button class="icon" id="info" aria-label="Panorama details" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.01"/></svg></button>
+<button class="btn small" id="share">Share</button></header>
+<aside id="panel" hidden><dl><dt>Creator</dt><dd id="iCreator"></dd><dt>Description</dt><dd id="iDesc"></dd><dt>Location</dt><dd id="iLoc"></dd><dt>Published</dt><dd id="iDate"></dd></dl></aside>
+<div class="vbar" role="toolbar" aria-label="Viewer controls"><button class="icon" id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button class="icon" id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button class="icon" id="reset" aria-label="Reset orientation"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.200M4 4v5h5"/></svg></button>
+<button class="icon" id="auto" aria-label="Toggle auto-rotate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.200M20 4v5h-5"/></svg></button>
+<button class="icon" id="fs" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+</main>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="/js/viewer.js"></script></body></html>

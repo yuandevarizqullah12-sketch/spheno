@@ -1,0 +1,12 @@
+body.viewer{overflow:hidden;height:100vh;height:100dvh;background:#000}
+#stage{position:fixed;inset:0;background:#000;outline:none}
+#status{position:fixed;inset:0;display:grid;place-items:center;color:var(--text-secondary);z-index:5;background:var(--ambient-color);pointer-events:none;font:italic 400 1.6rem var(--display)}#status[hidden]{display:none}#status.err{color:var(--err);padding:var(--s3);text-align:center}
+#status i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent-color);transition:width .2s}#status.err i{display:none}
+.vtop{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:.6rem;align-items:center;padding:calc(.8rem + env(safe-area-inset-top)) clamp(1rem,3vw,2rem) 1.4rem;background:linear-gradient(color-mix(in srgb,var(--ambient-color) 75%,transparent),transparent)}
+.vtop h1{flex:1;margin:0;font:italic 500 clamp(1.3rem,4vw,1.9rem)/1.1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border-color);background:color-mix(in srgb,var(--surface-solid) 68%,transparent);color:var(--text-primary);cursor:pointer;text-decoration:none;transition:background-color .3s,border-color .3s,transform .12s}
+.icon:hover,.icon[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-color)}.icon:active{transform:scale(.96)}
+.icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.vbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1.2rem + env(safe-area-inset-bottom));z-index:10;display:flex;gap:.5rem;max-width:calc(100vw - 1rem)}
+#panel{position:fixed;z-index:10;top:calc(4.6rem + env(safe-area-inset-top));right:clamp(1rem,3vw,2rem);width:min(310px,calc(100vw - 2rem));background:color-mix(in srgb,var(--surface-solid) 90%,transparent);border:1px solid var(--border-color);border-radius:var(--r);padding:var(--s2) 1.2rem;backdrop-filter:blur(8px);max-height:60vh;overflow:auto}
+#panel[hidden]{display:none}dt{font:400 .7rem var(--mono);letter-spacing:.06em;color:var(--text-muted);margin-top:.8rem}dd{margin:.1rem 0 0;overflow-wrap:anywhere}

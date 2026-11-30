@@ -1,0 +1,2 @@
+.wrap>h1{margin:.4rem 0 var(--s2)}.search{margin:var(--s2) 0 var(--s4);max-width:420px}
+.search input{font:italic 400 1.5rem var(--display);padding:.5rem 0}.search input::placeholder{color:var(--text-muted)}

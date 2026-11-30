@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Upload — Spheno</title><meta name="description" content="Spheno — Your world. Every direction.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css"><link rel="stylesheet" href="/css/upload.css"></head>
+<body class="upload">
+<header id="nav" class="nav"></header>
+<main id="main">
+<section class="wrap narrow"><p class="mono">Submission · one per account</p><h1>Share your <em>sphere</em></h1>
+<p id="gate" class="muted">Checking your account…</p>
+<div id="formWrap" hidden><p class="muted">Each account can publish <strong>one</strong> panorama, permanently.</p>
+<form id="form" novalidate><label for="file">Panorama image</label><input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,image/jpeg,image/png,image/webp,image/tiff" required><p class="hint" id="limits"></p>
+<p id="fileInfo" class="hint"></p><div class="prev"><img id="prevImg" alt=""></div><p class="warn" id="warn" role="alert" hidden></p>
+<button type="button" class="btn small" id="p360" disabled>Preview in 360°</button>
+<label for="title">Title</label><input id="title" maxlength="80" required><label for="desc">Description</label><textarea id="desc" rows="3" maxlength="1000"></textarea>
+<label for="loc">Location <span class="muted">(optional)</span></label><input id="loc" maxlength="80">
+<progress id="prog" max="100" value="0" hidden></progress><p id="stat" class="stat" role="status"></p>
+<button class="btn primary" id="publish" type="submit" disabled>Publish panorama</button></form></div>
+<div id="doneWrap" hidden><h2 id="doneTitle"></h2><div id="doneBody"></div></div></section>
+<dialog id="dlg360"><div id="box360" class="box360"></div><button class="btn small" id="close360">Close</button></dialog>
+<dialog id="dlgConfirm"><h2>Publish this panorama?</h2><p>This is permanent. You cannot upload another panorama, replace or delete this one.</p><div class="row"><button class="btn" id="cancelPub">Cancel</button><button class="btn primary" id="confirmPub">Publish</button></div></dialog>
+</main>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script type="module" src="/js/upload.js"></script></body></html>

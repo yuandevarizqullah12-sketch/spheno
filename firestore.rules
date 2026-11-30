@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users/{uid}: public profile (no email). Owner creates once, may only update name/photo. Never deletable.
+    match /users/{uid} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'photoURL', 'createdAt'])
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 100
+        && request.resource.data.photoURL is string && request.resource.data.photoURL.size() <= 500
+        && request.resource.data.createdAt == request.time;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'photoURL'])
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 100
+        && request.resource.data.photoURL is string && request.resource.data.photoURL.size() <= 500;
+      allow delete: if false;
+    }
+
+    // submissions/{uid}: the document ID IS the uid, so one account = one possible document.
+    // Create-only: no update (no overwrite/replace) and no delete (no regaining the slot).
+    match /submissions/{uid} {
+      allow get: if resource == null || resource.data.public == true; // lets clients/servers check existence
+      allow list: if resource.data.public == true;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && !exists(/databases/$(database)/documents/submissions/$(uid))
+        && request.resource.data.keys().hasOnly(['uid','title','description','imageUrl','thumbnailUrl','storagePath','creatorName','creatorPhoto','location','createdAt','status','public'])
+        && request.resource.data.keys().hasAll(['uid','title','description','imageUrl','thumbnailUrl','storagePath','creatorName','creatorPhoto','location','createdAt','status','public'])
+        && request.resource.data.uid == uid
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 80
+        && request.resource.data.description is string && request.resource.data.description.size() <= 1000
+        && request.resource.data.location is string && request.resource.data.location.size() <= 80
+        && request.resource.data.creatorName is string && request.resource.data.creatorName.size() <= 100
+        && request.resource.data.creatorPhoto is string && request.resource.data.creatorPhoto.size() <= 500
+        && request.resource.data.storagePath is string && request.resource.data.storagePath.size() <= 300
+        && request.resource.data.imageUrl is string && request.resource.data.imageUrl.matches('^https://ik\\.imagekit\\.io/.+')
+        && request.resource.data.thumbnailUrl is string && request.resource.data.thumbnailUrl.matches('^https://ik\\.imagekit\\.io/.+')
+        && request.resource.data.status == 'published'
+        && request.resource.data.public == true
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
