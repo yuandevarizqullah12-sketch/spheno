@@ -6,10 +6,10 @@ import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.12.2/firebas
 // Replace with YOUR web-app config (Firebase console > Project settings > Your apps).
 // These values are public identifiers, not secrets.
 export const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: "AIzaSyAEGqQdv44pMPwJT30CzjJw2uHn8GZEP5w",
+  authDomain: "spheno.firebaseapp.com",
+  projectId: "spheno",
+  appId: "1:774862241346:web:a9e0a5b0ce4ae58036b7db",
 };
 export const isConfigured = !String(firebaseConfig.apiKey).startsWith('YOUR_');
 
